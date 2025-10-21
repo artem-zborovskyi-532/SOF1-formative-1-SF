@@ -1,4 +1,4 @@
-def time_to_seconds(time: str) -> int | None:
+def time_to_seconds(time: str):
     if not isinstance(time, str):
         return None
     if time != time.strip():
@@ -14,7 +14,10 @@ def time_to_seconds(time: str) -> int | None:
         if is_two_ascii_digits(hours) and is_two_ascii_digits(minutes) and is_two_ascii_digits(seconds):
             h, m, s = int(hours), int(minutes), int(seconds)
             if 0 <= h <= 99 and 0 <= m < 60 and 0 <= s < 60:
-                return h * 3600 + m * 60 + s
+                total_seconds = h * 3600 + m * 60 + s
+                if h == 0:
+                    return None
+                return total_seconds
         return None
     elif len(parts) == 2:
         minutes, seconds = parts
@@ -23,5 +26,5 @@ def time_to_seconds(time: str) -> int | None:
             if 0 <= m < 60 and 0 <= s < 60:
                 return m * 60 + s
         return None
-
+        
     return None
